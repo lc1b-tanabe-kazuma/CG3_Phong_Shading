@@ -1530,6 +1530,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			ImGui::ColorEdit3("LightColor", reinterpret_cast<float*>(&directionalLightData->color.x));
 			// ImGuiで光源の強さを変える
 			ImGui::DragFloat("LightIntensity", &directionalLightData->intensity, 0.01f, 0.0f, 10.0f);
+			// IMGUIで反射光の強さを変える
+			ImGui::DragFloat("Shininess", &materialData->shininess, 1.0f, 1.0f, 300.0f);
 			// ImGuiでTextureを切り替える
 			ImGui::Checkbox("useMonsterBall", &useMonsterBall);
 			// ImGuiのウィンドウを閉じる
