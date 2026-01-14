@@ -1532,6 +1532,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			ImGui::DragFloat("LightIntensity", &directionalLightData->intensity, 0.01f, 0.0f, 10.0f);
 			// IMGUIで反射光の強さを変える
 			ImGui::DragFloat("Shininess", &materialData->shininess, 1.0f, 1.0f, 300.0f);
+			// 方向を正規化する
+			directionalLightData->direction = Normalize(directionalLightData->direction);
 			// ImGuiでTextureを切り替える
 			ImGui::Checkbox("useMonsterBall", &useMonsterBall);
 			// ImGuiのウィンドウを閉じる
