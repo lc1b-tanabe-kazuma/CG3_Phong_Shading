@@ -1539,6 +1539,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			// ImGuiのウィンドウを閉じる
 			ImGui::End();
 
+			/*
 			// ImGuiのUVウィンドウを作成
 			ImGui::Begin("UV");
 			// ImGuiでUVTransformの位置を変える
@@ -1560,8 +1561,9 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			ImGui::DragFloat3("ScaleSprite", reinterpret_cast<float*>(&transformSprite.scale.x), 0.01f);
 			// ImGuiのウィンドウを閉じる
 			ImGui::End();
+*/
 
-			// レンダリングパイプライン
+// レンダリングパイプライン
 			Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
 			Matrix4x4 cameraMatrix = MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
 			Matrix4x4 viewMatrix = Inverse(cameraMatrix);
@@ -1681,7 +1683,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			commandList->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU);
 
 			// Spriteの描画
-			commandList->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);
+			//commandList->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);
 
 			// 描画する
 			commandList->DrawIndexedInstanced(6, 1, 0, 0, 0);
